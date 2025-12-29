@@ -1,0 +1,225 @@
+/* ================= MIC BUTTON (VOICE INPUT) ================= */
+
+/* active listening state */
+.upload-btn.listening {
+  background: #fee2e2;          /* soft red */
+  border-color: #ef4444;
+  color: #ef4444;
+  animation: mic-pulse 1.4s infinite;
+}
+
+/* pulse animation */
+@keyframes mic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* hover when listening */
+.upload-btn.listening:hover {
+  background: #fecaca;
+}
+
+/* prevent hover override when active */
+.upload-btn.listening {
+  pointer-events: auto;
+}
+/* ================= LAYOUT ================= */
+.chat-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* ================= CHAT PAGE ================= */
+.chat-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* ================= HEADER ================= */
+.chat-header {
+  height: 56px;
+  background: #2563eb;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-weight: 600;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* ================= MESSAGES AREA ================= */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 0;
+  background: #f9fafb;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* CENTER CONTENT LIKE CHATGPT */
+.chat-messages > .message,
+.chat-messages > .typing {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ================= MESSAGE BUBBLES ================= */
+.message {
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* USER */
+.message.user {
+  background: #2563eb;
+  color: #ffffff;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+
+/* BOT */
+.message.bot {
+  background: #e5e7eb;
+  color: #111827;
+  margin-right: auto;
+  border-bottom-left-radius: 4px;
+}
+
+/* TYPING */
+.message.typing {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* ================= INPUT BAR ================= */
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+/* ================= INPUT WRAPPER (ChatGPT-style) ================= */
+.input-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* TEXT INPUT */
+.chat-input input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+}
+
+.chat-input input:focus {
+  border-color: #2563eb;
+}
+
+/* ================= FILE PREVIEW ================= */
+.file-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #111827;
+  max-width: fit-content;
+}
+
+.file-preview span {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-preview button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.file-preview button:hover {
+  color: #ef4444;
+}
+
+/* ================= BUTTONS ================= */
+.chat-input button {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chat-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* UPLOAD BUTTON */
+.upload-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-btn:hover {
+  background: #f3f4f6;
+}
+
+/* ================= SCROLLBAR ================= */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 6px;
+}
